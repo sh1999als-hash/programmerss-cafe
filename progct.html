@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>☕ Programmers Café</title>
+  <style>
+    body {
+      font-family: "Tahoma", sans-serif;
+      background-color: #fdfdfd;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #6f4e37;
+      color: white;
+      padding: 20px;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+    }
+    section {
+      padding: 40px;
+      min-height: 100vh;
+    }
+    button {
+      background: #6f4e37;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    footer {
+      background: #6f4e37;
+      color: white;
+      padding: 10px;
+    }
+    .dark-mode {
+      background-color: #222;
+      color: #eee;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .menu-item {
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 8px;
+      background-color: #fff;
+    }
+    .menu-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    form {
+      margin: auto;
+      width: 300px;
+      text-align: left;
+    }
+    form input, form textarea {
+      width: 100%;
+      margin: 5px 0;
+      padding: 8px;
+    }
+    form button {
+      background: #6f4e37;
+      color: white;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>☕ Programmers Café</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#menu">Menu</a>
+      <a href="#events">Events</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home">
+    <h2>Welcome to Programmers Café!</h2>
+    <p>A place where coding meets coffee, creativity, and community.</p>
+    <img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg" alt="Café Interior" width="600" style="border-radius:10px;">
+    <br><br>
+    <button onclick="toggleTheme()">Toggle Theme</button>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Programmers Café is more than just a virtual coffee shop — it's a digital hub for developers, designers, and tech enthusiasts to connect, collaborate, and recharge. Whether you're debugging code or brainstorming your next big idea, our café offers a cozy atmosphere filled with inspiration, delicious treats, and a shared love for technology.</p>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu">
+    <h2>Menu</h2>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg" alt="Coffee">
+        <h3>Coffee</h3>
+        <p>Freshly brewed coffee to energize your coding sessions.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.pexels.com/photos/230325/pexels-photo-230325.jpeg" alt="Cookies">
+        <h3>Cookies</h3>
+        <p>Crunchy chocolate chip cookies — a classic favorite.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.pexels.com/photos/4109996/pexels-photo-4109996.jpeg" alt="Soufflé">
+        <h3>Chocolate Soufflé</h3>
+        <p>Warm and gooey chocolate soufflé for sweet indulgence.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.pexels.com/photos/14105/pexels-photo-14105.jpeg" alt="Strawberry Cake">
+        <h3>Strawberry Cake</h3>
+        <p>Soft sponge cake layered with fresh strawberries and cream.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.pexels.com/photos/302478/pexels-photo-302478.jpeg" alt="Cheesecake">
+        <h3>Cheesecake</h3>
+        <p>Classic New York-style cheesecake with a buttery crust.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.pexels.com/photos/390050/pexels-photo-390050.jpeg" alt="Donuts">
+        <h3>Donuts</h3>
+        <p>Colorful glazed donuts with sprinkles and fun flavors.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.pexels.com/photos/461246/pexels-photo-461246.jpeg" alt="Croissant">
+        <h3>Croissant</h3>
+        <p>Flaky buttery croissants — perfect for morning meetings.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://images.pexels.com/photos/4109136/pexels-photo-4109136.jpeg" alt="Mini Pizza">
+        <h3>Mini Pizza</h3>
+        <p>Mini pizzas with cheese, olives, and pepperoni — coder fuel!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events">
+    <h2>Events</h2>
+    <ul>
+      <li>HTML Workshop - November 15</li>
+      <li>JavaScript Discussion Session - November 20</li>
+      <li>Coding Competition - November 25</li>
+    </ul>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form name="contactForm" onsubmit="return validateForm()">
+      <label>Name:</label>
+      <input type="text" name="name">
+      <label>Email:</label>
+      <input type="email" name="email">
+      <label>Message:</label>
+      <textarea name="message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Programmers Café</p>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    function validateForm() {
+      let name = document.forms["contactForm"]["name"].value;
+      let email = document.forms["contactForm"]["email"].value;
+      if (name === "" || email === "") {
+        alert("Please enter your name and email");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
